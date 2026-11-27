@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spor Asistanı - Prototip</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0f0f13;
+    color: #e8e8ed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #1a1a24;
+    padding: 14px 20px;
+    border-bottom: 1px solid #2a2a3a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.3rem; font-weight: 600; color: #fff; }
+  header h1 span { color: #6c5ce7; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    background: #252533;
+    border: none;
+    color: #aaa;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: #6c5ce7; color: #fff; }
+  .tab-btn:hover:not(.active) { background: #2f2f42; color: #ddd; }
+
+  .container { display: flex; flex: 1; overflow: hidden; flex-wrap: wrap; }
+  .panel-left {
+    width: 340px;
+    background: #14141c;
+    border-right: 1px solid #2a2a3a;
+    padding: 16px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .panel-right { flex: 1; padding: 16px; overflow-y: auto; min-width: 300px; }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 8px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: #252533;
+    border: 1px solid #33334a;
+    color: #ccc;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip.active { background: #6c5ce7; border-color: #6c5ce7; color: #fff; }
+  .chip:hover:not(.active) { border-color: #6c5ce7; }
+
+  .body-map {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    background: #1a1a24;
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .body-map svg { width: 100%; height: auto; display: block; }
+  .muscle-hotspot {
+    fill: rgba(108, 92, 231, 0.15);
+    stroke: #6c5ce7;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: fill 0.2s;
+  }
+  .muscle-hotspot:hover { fill: rgba(108, 92, 231, 0.45); }
+  .muscle-hotspot.active { fill: rgba(108, 92, 231, 0.7); stroke: #a29bfe; stroke-width: 2.5; }
+  .hotspot-label {
+    font-size: 8px;
+    fill: #ccc;
+    text-anchor: middle;
+    pointer-events: none;
+    font-weight: 600;
+  }
+
+  .exercise-list { display: flex; flex-direction: column; gap: 12px; }
+  .exercise-card {
+    background: #1a1a24;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s;
+  }
+  .exercise-card:hover { border-color: #6c5ce7; }
+  .exercise-card .name { font-weight: 600; font-size: 1rem; color: #fff; }
+  .exercise-card .meta { display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .exercise-card .tag {
+    background: #252533;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: #aaa;
+  }
+  .efficiency-bar {
+    height: 6px;
+    background: #252533;
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .efficiency-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .efficiency-text { font-size: 0.75rem; color: #a29bfe; margin-top: 4px; }
+
+  .img-placeholder {
+    width: 100%;
+    height: 140px;
+    background: #252533;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    border: 1px dashed #3a3a4a;
+  }
+
+  .btn {
+    background: #6c5ce7;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #5a4bd1; }
+  .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #6c5ce7;
+    color: #6c5ce7;
+  }
+  .btn-outline:hover { background: #6c5ce7; color: #fff; }
+  .btn-danger { background: #e74c3c; }
+  .btn-danger:hover { background: #c0392b; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.8rem; color: #888; margin-bottom: 4px; }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: #1a1a24;
+    border: 1px solid #2a2a3a;
+    color: #e8e8ed;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: #6c5ce7; }
+
+  .day-program {
+    background: #1a1a24;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .day-program h4 { color: #a29bfe; margin-bottom: 8px; font-size: 0.95rem; }
+  .program-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #252533;
+    font-size: 0.85rem;
+  }
+  .program-item:last-child { border-bottom: none; }
+  .program-item .remove { color: #e74c3c; cursor: pointer; font-size: 1.1rem; }
+
+  .empty-state {
+    text-align: center;
+    color: #555;
+    padding: 40px 20px;
+    font-size: 0.9rem;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 800px) {
+    .panel-left { width: 100%; border-right: none; border-bottom: 1px solid #2a2a3a; max-height: 50vh; }
+    .container { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ <span>Spor</span> Asistanı</h1>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="explore">Kas Keşfi</button>
+    <button class="tab-btn" data-tab="program">Programım</button>
+    <button class="tab-btn" data-tab="profile">Profil & Hedef</button>
+  </div>
+</header>
+
+<div class="container" id="exploreView">
+
+  <!-- LEFT PANEL -->
+  <div class="panel-left">
+    <div class="section-title">Vücut Haritası (Tıkla)</div>
+    <div class="body-map">
+      <svg viewBox="0 0 200 400" id="bodySvg">
+        <!-- Head -->
+        <ellipse cx="100" cy="35" rx="22" ry="28" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+        <!-- Neck -->
+        <rect x="88" y="60" width="24" height="18" fill="#252533" stroke="#3a3a4a" stroke-width="1"/>
+        <!-- Torso -->
+        <path d="M65,80 Q60,120 65,180 L75,250 L125,250 L135,180 Q140,120 135,80 Z" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+        <!-- Arms -->
+        <rect x="30" y="85" width="30" height="100" rx="12" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+        <rect x="140" y="85" width="30" height="100" rx="12" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+        <!-- Legs -->
+        <rect x="70" y="255" width="28" height="110" rx="10" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+        <rect x="102" y="255" width="28" height="110" rx="10" fill="#252533" stroke="#3a3a4a" stroke-width="1.5"/>
+
+        <!-- Muscle Hotspots -->
+        <!-- Chest Upper -->
+        <ellipse class="muscle-hotspot" data-muscle="chest_upper" cx="82" cy="95" rx="18" ry="14"/>
+        <text class="hotspot-label" x="82" y="98">Göğüs Üst</text>
+        <!-- Chest Mid -->
+        <ellipse class="muscle-hotspot" data-muscle="chest_mid" cx="82" cy="120" rx="18" ry="12"/>
+        <text class="hotspot-label" x="82" y="123">Göğüs Orta</text>
+        <!-- Chest Lower -->
+        <ellipse class="muscle-hotspot" data-muscle="chest_lower" cx="82" cy="142" rx="18" ry="10"/>
+        <text class="hotspot-label" x="82" y="145">Göğüs Alt</text>
+        <!-- Right Chest -->
+        <ellipse class="muscle-hotspot" data-muscle="chest_mid" cx="118" cy="115" rx="16" ry="20"/>
+        <text class="hotspot-label" x="118" y="118">Göğüs</text>
+        <!-- Shoulder Front -->
+        <ellipse class="muscle-hotspot" data-muscle="shoulder_front" cx="48" cy="90" rx="12" ry="12"/>
+        <text class="hotspot-label" x="48" y="93">Omuz</text>
+        <!-- Shoulder Side -->
+        <ellipse class="muscle-hotspot" data-muscle="shoulder_side" cx="152" cy="90" rx="12" ry="12"/>
+        <text class="hotspot-label" x="152" y="93">Omuz</text>
+        <!-- Biceps -->
+        <ellipse class="muscle-hotspot" data-muscle="biceps" cx="45" cy="140" rx="12" ry="16"/>
+        <text class="hotspot-label" x="45" y="143">Biseps</text>
+        <!-- Triceps -->
+        <ellipse class="muscle-hotspot" data-muscle="triceps" cx="155" cy="140" rx="12" ry="16"/>
+        <text class="hotspot-label" x="155" y="143">Triseps</text>
+        <!-- Abs -->
+        <rect class="muscle-hotspot" data-muscle="abs" x="85" y="160" width="30" height="35" rx="6"/>
+        <text class="hotspot-label" x="100" y="180">Karın</text>
+        <!-- Back (Lats) -->
+        <ellipse class="muscle-hotspot" data-muscle="lats" cx="118" cy="150" rx="14" ry="22"/>
+        <text class="hotspot-label" x="118" y="153">Sırt</text>
+        <!-- Quads -->
+        <rect class="muscle-hotspot" data-muscle="quads" x="78" y="270" width="12" height="40" rx="5"/>
+        <text class="hotspot-label" x="84" y="292">Ön Bacak</text>
+        <!-- Hamstrings -->
+        <rect class="muscle-hotspot" data-muscle="hamstrings" x="112" y="270" width="12" height="40" rx="5"/>
+        <text class="hotspot-label" x="118" y="292">Arka Bacak</text>
+        <!-- Calves -->
+        <rect class="muscle-hotspot" data-muscle="calves" x="80" y="320" width="10" height="30" rx="4"/>
+        <text class="hotspot-label" x="85" y="338">Baldır</text>
+        <rect class="muscle-hotspot" data-muscle="calves" x="112" y="320" width="10" height="30" rx="4"/>
+      </svg>
+    </div>
+
+    <div class="section-title">Ekipman Filtresi</div>
+    <div class="chip-row" id="equipmentFilters">
+      <span class="chip active" data-equip="all">Tümü</span>
+      <span class="chip" data-equip="dumbbell">Dambıl</span>
+      <span class="chip" data-equip="barbell">Bar</span>
+      <span class="chip" data-equip="machine">Makine</span>
+      <span class="chip" data-equip="bodyweight">Vücut Ağırlığı</span>
+      <span class="chip" data-equip="cable">Kablo</span>
+    </div>
+
+    <button class="btn btn-outline" style="margin-top:16px;width:100%" id="clearFilters">Filtreleri Temizle</button>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel-right">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+      <h2 style="font-size:1.1rem;color:#fff;" id="resultsTitle">Tüm Egzersizler</h2>
+      <span style="font-size:0.8rem;color:#666;" id="resultsCount"></span>
+    </div>
+    <div class="exercise-list" id="exerciseList"></div>
+  </div>
+</div>
+
+<!-- PROGRAM VIEW -->
+<div class="container hidden" id="programView">
+  <div class="panel-left">
+    <div class="section-title">Program Oluştur</div>
+    <p style="font-size:0.8rem;color:#888;margin-bottom:14px;">
+      Kas Keşfi sekmesinden egzersizleri seçip "Programa Ekle" ile buraya ekleyebilirsin. Veya aşağıdan manuel ekle.
+    </p>
+    <div class="form-group">
+      <label>Gün Seç</label>
+      <select id="programDay">
+        <option value="Pazartesi">Pazartesi</option>
+        <option value="Salı">Salı</option>
+        <option value="Çarşamba">Çarşamba</option>
+        <option value="Perşembe">Perşembe</option>
+        <option value="Cuma">Cuma</option>
+        <option value="Cumartesi">Cumartesi</option>
+        <option value="Pazar">Pazar</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Egzersiz Seç</label>
+      <select id="programExerciseSelect"></select>
+    </div>
+    <button class="btn" id="addToProgramBtn" style="width:100%;">+ Programa Ekle</button>
+
+    <div class="section-title" style="margin-top:24px;">1RM Hesapla</div>
+    <div class="form-group">
+      <label>Kaldırdığın Ağırlık (kg)</label>
+      <input type="number" id="rmWeight" placeholder="örn: 60" step="0.5">
+    </div>
+    <div class="form-group">
+      <label>Tekrar Sayısı</label>
+      <input type="number" id="rmReps" placeholder="örn: 8" min="1" max="20">
+    </div>
+    <button class="btn btn-outline" id="calcRmBtn" style="width:100%;">1RM Hesapla</button>
+    <div id="rmResult" style="margin-top:10px;font-size:0.9rem;color:#a29bfe;text-align:center;"></div>
+  </div>
+  <div class="panel-right">
+    <h2 style="font-size:1.1rem;color:#fff;margin-bottom:16px;">Haftalık Programım</h2>
+    <div id="programDays"></div>
+    <div class="empty-state" id="programEmpty">Henüz program yok. Egzersiz ekle.</div>
+  </div>
+</div>
+
+<!-- PROFILE VIEW -->
+<div class="container hidden" id="profileView">
+  <div class="panel-left">
+    <div class="section-title">Boy & Kilo</div>
+    <div class="form-group">
+      <label>Boy (cm)</label>
+      <input type="number" id="heightInput" placeholder="örn: 178" value="178">
+    </div>
+    <div class="form-group">
+      <label>Kilo (kg)</label>
+      <input type="number" id="weightInput" placeholder="örn: 75" value="75" step="0.1">
+    </div>
+    <button class="btn" id="calcBmiBtn" style="width:100%;">BMI Hesapla</button>
+    <div id="bmiResult" style="margin-top:14px;font-size:0.9rem;text-align:center;"></div>
+  </div>
+  <div class="panel-right">
+    <h2 style="font-size:1.1rem;color:#fff;margin-bottom:16px;">Hedefin</h2>
+    <div class="chip-row" id="goalChips">
+      <span class="chip" data-goal="bulk">Kilo Almak</span>
+      <span class="chip" data-goal="cut">Kilo Vermek</span>
+      <span class="chip active" data-goal="maintain">Koruma</span>
+    </div>
+    <div id="goalAdvice" style="margin-top:20px;background:#1a1a24;border-radius:12px;padding:16px;font-size:0.9rem;line-height:1.6;color:#ccc;">
+      Hedef seçerek tavsiye al.
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== VERİ ====================
+const exercises = [
+  { id:1, name:"Barbell Bench Press", muscles:["chest_mid","chest_upper"], equipment:"barbell", efficiency:90, desc:"Göğüs orta ve üst bölgesini çalıştırır. Temel bileşik hareket." },
+  { id:2, name:"Dumbbell Fly", muscles:["chest_mid","chest_lower"], equipment:"dumbbell", efficiency:80, desc:"Göğüs izolasyonu. Bench press'e yardımcı hareket olarak uygundur." },
+  { id:3, name:"Incline Dumbbell Press", muscles:["chest_upper"], equipment:"dumbbell", efficiency:88, desc:"Üst göğüs odaklı. Omuz ön kısmını da devreye sokar." },
+  { id:4, name:"Cable Crossover", muscles:["chest_lower","chest_mid"], equipment:"cable", efficiency:85, desc:"Alt göğüs ve iç göğüs hattı için etkili izolasyon." },
+  { id:5, name:"Dips (Chest Focus)", muscles:["chest_lower","triceps"], equipment:"bodyweight", efficiency:82, desc:"Alt göğüs ve triseps. Vücut ağırlığı ile." },
+  { id:6, name:"Push-Up", muscles:["chest_mid","triceps","shoulder_front"], equipment:"bodyweight", efficiency:75, desc:"Temel vücut ağırlığı hareketi. Her yerde yapılabilir." },
+  { id:7, name:"Machine Chest Press", muscles:["chest_mid"], equipment:"machine", efficiency:78, desc:"Makine ile güvenli göğüs çalışması." },
+  { id:8, name:"Arnold Press", muscles:["shoulder_front","shoulder_side"], equipment:"dumbbell", efficiency:86, desc:"Omuz ön ve yan bölgeyi birlikte çalıştırır." },
+  { id:9, name:"Lateral Raise", muscles:["shoulder_side"], equipment:"dumbbell", efficiency:92, desc:"Omuz yan başı için en etkili izolasyon hareketi." },
+  { id:10, name:"Face Pull", muscles:["shoulder_front","lats"], equipment:"cable", efficiency:80, desc:"Arka omuz ve üst sırt sağlığı için." },
+  { id:11, name:"Barbell Row", muscles:["lats"], equipment:"barbell", efficiency:89, desc:"Sırt kalınlığı için temel hareket." },
+  { id:12, name:"Lat Pulldown", muscles:["lats"], equipment:"machine", efficiency:85, desc:"Kanat kaslarını genişletir." },
+  { id:13, name:"Dumbbell Row", muscles:["lats"], equipment:"dumbbell", efficiency:84, desc:"Tek taraflı sırt çalışması." },
+  { id:14, name:"Barbell Curl", muscles:["biceps"], equipment:"barbell", efficiency:88, desc:"Biseps temel hareketi." },
+  { id:15, name:"Hammer Curl", muscles:["biceps"], equipment:"dumbbell", efficiency:82, desc:"Biseps ve ön kol." },
+  { id:16, name:"Triceps Pushdown", muscles:["triceps"], equipment:"cable", efficiency:86, desc:"Triseps izolasyonu." },
+  { id:17, name:"Overhead Triceps Extension", muscles:["triceps"], equipment:"dumbbell", efficiency:83, desc:"Triseps uzun başı." },
+  { id:18, name:"Plank", muscles:["abs"], equipment:"bodyweight", efficiency:80, desc:"Karın stabilizasyonu." },
+  { id:19, name:"Hanging Leg Raise", muscles:["abs"], equipment:"bodyweight", efficiency:85, desc:"Alt karın odaklı." },
+  { id:20, name:"Barbell Squat", muscles:["quads","hamstrings"], equipment:"barbell", efficiency:92, desc:"Bacak temel bileşik hareketi." },
+  { id:21, name:"Leg Press", muscles:["quads"], equipment:"machine", efficiency:85, desc:"Makine ile bacak çalışması." },
+  { id:22, name:"Romanian Deadlift", muscles:["hamstrings"], equipment:"barbell", efficiency:90, desc:"Arka bacak ve kalça." },
+  { id:23, name:"Leg Curl", muscles:["hamstrings"], equipment:"machine", efficiency:82, desc:"Arka bacak izolasyonu." },
+  { id:24, name:"Calf Raise", muscles:["calves"], equipment:"machine", efficiency:88, desc:"Baldır izolasyonu." },
+  { id:25, name:"Bulgarian Split Squat", muscles:["quads","hamstrings"], equipment:"dumbbell", efficiency:87, desc:"Tek bacak güç ve dengesi." },
+];
+
+const muscleNames = {
+  chest_upper:"Göğüs Üst", chest_mid:"Göğüs Orta", chest_lower:"Göğüs Alt",
+  shoulder_front:"Omuz Ön", shoulder_side:"Omuz Yan", biceps:"Biseps",
+  triceps:"Triseps", abs:"Karın", lats:"Sırt (Kanat)", quads:"Ön Bacak",
+  hamstrings:"Arka Bacak", calves:"Baldır"
+};
+
+// ==================== DURUM ====================
+let activeMuscle = null;
+let activeEquipment = "all";
+let program = JSON.parse(localStorage.getItem("sporProgram") || "{}");
+let selectedGoal = "maintain";
+
+// ==================== YARDIMCI ====================
+function saveProgram() { localStorage.setItem("sporProgram", JSON.stringify(program)); }
+
+function renderExercises() {
+  const list = document.getElementById("exerciseList");
+  const filtered = exercises.filter(ex => {
+    if (activeMuscle && !ex.muscles.includes(activeMuscle)) return false;
+    if (activeEquipment !== "all" && ex.equipment !== activeEquipment) return false;
+    return true;
+  });
+
+  const title = activeMuscle ? `${muscleNames[activeMuscle] || activeMuscle} Hareketleri` : "Tüm Egzersizler";
+  document.getElementById("resultsTitle").textContent = title;
+  document.getElementById("resultsCount").textContent = `${filtered.length} egzersiz`;
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state">Bu filtreye uygun egzersiz yok.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(ex => `
+    <div class="exercise-card">
+      <div class="name">${ex.name}</div>
+      <div class="meta">
+        <span class="tag">${ex.equipment}</span>
+        ${ex.muscles.map(m => `<span class="tag">${muscleNames[m] || m}</span>`).join("")}
+      </div>
+      <div class="efficiency-bar"><div class="efficiency-fill" style="width:${ex.efficiency}%"></div></div>
+      <div class="efficiency-text">Verimlilik: %${ex.efficiency}</div>
+      <div class="img-placeholder">📷 Resim doldurulacak (Free Exercise DB)</div>
+      <p style="font-size:0.8rem;color:#888;margin-top:8px;">${ex.desc}</p>
+      <button class="btn btn-sm" style="margin-top:10px;" onclick="openAddToProgram(${ex.id})">+ Programa Ekle</button>
+    </div>
+  `).join("");
+}
+
+function openAddToProgram(exId) {
+  const ex = exercises.find(e => e.id === exId);
+  if (!ex) return;
+  const day = prompt("Hangi güne eklemek istersin? (Pazartesi, Salı, ...)", "Pazartesi");
+  if (!day) return;
+  if (!program[day]) program[day] = [];
+  program[day].push({ id: ex.id, name: ex.name, sets: "3x10", weight: "" });
+  saveProgram();
+  renderProgram();
+  alert(`"${ex.name}" ${day} gününe eklendi.`);
+}
+
+// ==================== BODY MAP ====================
+document.querySelectorAll(".muscle-hotspot").forEach(el => {
+  el.addEventListener("click", function() {
+    const muscle = this.dataset.muscle;
+    if (activeMuscle === muscle) {
+      activeMuscle = null;
+      this.classList.remove("active");
+    } else {
+      document.querySelectorAll(".muscle-hotspot").forEach(h => h.classList.remove("active"));
+      activeMuscle = muscle;
+      this.classList.add("active");
+    }
+    renderExercises();
+  });
+});
+
+// ==================== EKİPMAN FİLTRE ====================
+document.getElementById("equipmentFilters").addEventListener("click", function(e) {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#equipmentFilters .chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  activeEquipment = chip.dataset.equip;
+  renderExercises();
+});
+
+document.getElementById("clearFilters").addEventListener("click", function() {
+  activeMuscle = null;
+  activeEquipment = "all";
+  document.querySelectorAll(".muscle-hotspot").forEach(h => h.classList.remove("active"));
+  document.querySelectorAll("#equipmentFilters .chip").forEach(c => c.classList.remove("active"));
+  document.querySelector('#equipmentFilters .chip[data-equip="all"]').classList.add("active");
+  renderExercises();
+});
+
+// ==================== SEKMELER ====================
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+    document.querySelectorAll("#exploreView, #programView, #profileView").forEach(v => v.classList.add("hidden"));
+    const map = { explore: "exploreView", program: "programView", profile: "profileView" };
+    document.getElementById(map[this.dataset.tab]).classList.remove("hidden");
+    if (this.dataset.tab === "program") renderProgram();
+  });
+});
+
+// ==================== PROGRAM ====================
+function renderProgram() {
+  const container = document.getElementById("programDays");
+  const empty = document.getElementById("programEmpty");
+  const days = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+  let hasAny = false;
+
+  container.innerHTML = days.map(day => {
+    const items = program[day] || [];
+    if (items.length === 0) return "";
+    hasAny = true;
+    return `
+      <div class="day-program">
+        <h4>${day}</h4>
+        ${items.map((item, idx) => `
+          <div class="program-item">
+            <span>${item.name} <small style="color:#666;">${item.sets} ${item.weight ? "· " + item.weight + "kg" : ""}</small></span>
+            <span class="remove" onclick="removeFromProgram('${day}', ${idx})">×</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }).join("");
+
+  empty.classList.toggle("hidden", hasAny);
+}
+
+window.removeFromProgram = function(day, idx) {
+  program[day].splice(idx, 1);
+  if (program[day].length === 0) delete program[day];
+  saveProgram();
+  renderProgram();
+};
+
+document.getElementById("addToProgramBtn").addEventListener("click", function() {
+  const day = document.getElementById("programDay").value;
+  const exId = parseInt(document.getElementById("programExerciseSelect").value);
+  const ex = exercises.find(e => e.id === exId);
+  if (!ex) return;
+  if (!program[day]) program[day] = [];
+  program[day].push({ id: ex.id, name: ex.name, sets: "3x10", weight: "" });
+  saveProgram();
+  renderProgram();
+  alert(`"${ex.name}" ${day} gününe eklendi.`);
+});
+
+// Program select doldur
+const progSelect = document.getElementById("programExerciseSelect");
+progSelect.innerHTML = exercises.map(ex => `<option value="${ex.id}">${ex.name}</option>`).join("");
+
+// ==================== 1RM ====================
+document.getElementById("calcRmBtn").addEventListener("click", function() {
+  const w = parseFloat(document.getElementById("rmWeight").value);
+  const r = parseInt(document.getElementById("rmReps").value);
+  if (!w || !r || r < 1) {
+    document.getElementById("rmResult").textContent = "Geçerli ağırlık ve tekrar gir.";
+    return;
+  }
+  // Epley formülü: 1RM = w * (1 + r/30)
+  const rm = w * (1 + r / 30);
+  document.getElementById("rmResult").innerHTML = `Tahmini 1RM: <strong>${rm.toFixed(1)} kg</strong><br><small style="color:#666;">Epley formülü ile hesaplandı</small>`;
+});
+
+// ==================== BMI ====================
+document.getElementById("calcBmiBtn").addEventListener("click", function() {
+  const h = parseFloat(document.getElementById("heightInput").value);
+  const w = parseFloat(document.getElementById("weightInput").value);
+  const res = document.getElementById("bmiResult");
+  if (!h || !w) { res.textContent = "Boy ve kilo gir."; return; }
+  const bmi = w / ((h / 100) ** 2);
+  let cls = "", color = "#a29bfe";
+  if (bmi < 18.5) { cls = "Zayıf"; color = "#74b9ff"; }
+  else if (bmi < 25) { cls = "Normal"; color = "#00b894"; }
+  else if (bmi < 30) { cls = "Fazla Kilolu"; color = "#fdcb6e"; }
+  else { cls = "Obez"; color = "#e17055"; }
+  res.innerHTML = `BMI: <strong style="color:${color};">${bmi.toFixed(1)}</strong> — ${cls}`;
+});
+
+// ==================== HEDEF ====================
+const goalAdvices = {
+  bulk: "💪 <strong>Kilo Alma (Bulk):</strong> Günlük kalori ihtiyacının 300-500 kcal üzerinde beslen. Protein ağırlıklı (vücut ağırlığının kg başına 1.6-2.2g). Bileşik hareketlere odaklan (Squat, Bench, Deadlift). Haftada 0.25-0.5 kg artış ideal.",
+  cut: "🔥 <strong>Kilo Verme (Cut):</strong> Günlük kalori ihtiyacının 300-500 kcal altında beslen. Protein yüksek tut (kas koruması için). Kardiyo + ağırlık antrenmanı birleştir. Haftada 0.5-1 kg kayıp hedefle.",
+  maintain: "⚖️ <strong>Koruma:</strong> Kalori dengende kal. Düzenli antrenman (haftada 3-4 gün). Protein yeterli al. Uyku ve dinlenme önemli. Vücut kompozisyonunu iyileştirmeye odaklan."
+};
+
+document.getElementById("goalChips").addEventListener("click", function(e) {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#goalChips .chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  selectedGoal = chip.dataset.goal;
+  document.getElementById("goalAdvice").innerHTML = goalAdvices[selectedGoal];
+});
+
+// ==================== BAŞLAT ====================
+renderExercises();
+renderProgram();
+document.getElementById("goalAdvice").innerHTML = goalAdvices["maintain"];
+</script>
+</body>
+</html>

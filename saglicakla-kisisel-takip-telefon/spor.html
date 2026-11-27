@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7f2">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>SağlıcakLA — Spor &amp; Hareket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ortak/app.css">
+  <link rel="stylesheet" href="spor.css">
+  <script src="spor-katalog.js" defer></script>
+  <script src="spor.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c-.6-8 5.4-14.6 15.6-15.4C20 14.4 13.6 20.6 4 20Z"/><path d="M4 20c3.6-3.8 7.6-6.4 12.4-8.2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.8 12.4h4.1l2.3-6 4.2 11.6 2.4-5.6h5.4"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.8-5.3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M9.4 20V5"/><path d="M14.8 20v-6.4"/><path d="M20.2 20V8.6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.9A8.7 8.7 0 0 1 9.1 3.6a8.9 8.9 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.5h9M17.6 7.5h2.4"/><circle cx="15.2" cy="7.5" r="2.4"/><path d="M4 12h3.4M11.8 12h8.2"/><circle cx="9.4" cy="12" r="2.4"/><path d="M4 16.5h11.2M19.6 16.5h.4"/><circle cx="17.2" cy="16.5" r="2.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.4" rx="3.2"/><path d="M8.2 2.9v3.6M15.8 2.9v3.6M3.6 10.2h16.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.4 12h13.2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.2 19.8h3.9L20 7.9l-3.9-3.9L4.2 15.9v3.9Z"/><path d="M14.3 5.8l3.9 3.9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.2 7h15.6M9.4 7V4.8h5.2V7M6.2 7l.9 13h9.8l.9-13"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.6 8.4h3.2l1.5-2.2h7.4l1.5 2.2h3.2v11H3.6Z"/><circle cx="12" cy="13.4" r="3.3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2l1.9 5.6 5.7 1.9-5.7 1.9L12 18.2l-1.9-5.6L4.4 10.7l5.7-1.9Z"/><path d="M18.4 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3.6 4.2 6.1 6.9 6.1 9.9a6.1 6.1 0 0 1-12.2 0c0-3 2.5-5.7 6.1-9.9Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.6 12h14M13.2 6.4l5.4 5.6-5.4 5.6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.4 5.6L8 12l6.4 6.4"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.6 5.6L16 12l-6.4 6.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4a4.3 4.3 0 0 1 .5-8.6 5.8 5.8 0 0 1 11 1.7 3.6 3.6 0 0 1-.6 6.9Z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.4a4.6 4.6 0 0 0 6.8 0"/><path d="M9.2 9.6v.02M14.8 9.6v.02"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="13.2" cy="4.5" r="1.8"/><path d="M13.2 6.6l-1.3 5"/><path d="M12.4 8.4l3 2M12.4 8.4l-3 1.7"/><path d="M11.9 11.6l2.7 2.9-.5 4.6"/><path d="M11.9 11.6l-2.6 3-1.6 3.3"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.4 11.6h17.2a8.6 8.6 0 0 1-17.2 0Z"/><path d="M8 8.2c0-1.6 1.1-2.1 1.6-3.2M12.2 8.2c0-1.6 1.1-2.1 1.6-3.2M16.4 8.2c0-1.6 1.1-2.1 1.6-3.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v11.4M7.6 10.8L12 15.2l4.4-4.4M4.4 20.2h15.2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.4V4M7.6 8.4L12 4l4.4 4.4M4.4 20.2h15.2"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4.2 11.4h9.6a5.6 5.6 0 1 1 0 11.2"/><path d="M8.2 7.4l-4 4 4 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.9"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M3 9.5v5M6.2 7.6v8.8M17.8 7.6v8.8M21 9.5v5M6.2 12h11.6"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M3 9.5v5M6.2 7.6v8.8M17.8 7.6v8.8M21 9.5v5M6.2 12h11.6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c4 4.6 6 7.2 6 10.2a6 6 0 0 1-12 0c0-2.2 1.1-3.9 2.6-5.4"/><path d="M12 14.4c1.2 1.2 1.6 2 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.8.4-1.6 1.6-2.8Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.2a4 4 0 0 1-8 0V4Z"/><path d="M8 5.2H5.4v1.6A2.4 2.4 0 0 0 8 9.2M16 5.2h2.6v1.6A2.4 2.4 0 0 1 16 9.2"/><path d="M12 13.2v3.4M9 20h6"/></symbol>    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3.6v2M12 18.4v2M3.6 12h2M18.4 12h2"/></symbol>  </svg>
+
+  <div class="ambient" aria-hidden="true"><i class="glow glow-a"></i><i class="glow glow-b"></i></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="SağlıcakLA ana sayfa">
+        <span class="brand-mark">s</span>
+        <span class="brand-text">sağlıcak<span>la</span></span>
+      </a>
+
+      <div class="module-switch" aria-label="Modül seçimi">
+        <a href="beslenme.html"><svg class="ico"><use href="#i-leaf"/></svg> Beslenme</a>
+        <a class="is-on" href="spor.html"><svg class="ico"><use href="#i-dumbbell"/></svg> Spor</a>
+      </div>
+
+      <nav class="nav" aria-label="Spor menüsü">
+        <span class="nav-label">SPOR</span>
+        <a class="nav-item is-active" href="#workouts" data-spor-view="workouts"><svg class="ico"><use href="#i-pulse"/></svg><span>Antrenman</span></a>
+        <a class="nav-item" href="#verim" data-spor-view="verim"><svg class="ico"><use href="#i-target"/></svg><span>Verim</span></a>
+        <a class="nav-item" href="#catalog" data-spor-view="catalog"><svg class="ico"><use href="#i-grid"/></svg><span>Hareketler</span></a>
+        <a class="nav-item" href="#chart" data-spor-view="chart"><svg class="ico"><use href="#i-chart"/></svg><span>Haftam</span></a>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="tip-card">
+          <span class="tip-icon"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+          <p>10 dakika da antrenmandır.</p>
+          <small>Mükemmel olması gerekmiyor, olması yeter.</small>
+        </div>
+        <a class="profile-mini" href="beslenme.html">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><b id="profileName">Merhaba!</b><small>Ayarlar · Beslenme</small></span>
+          <svg class="ico profile-arrow"><use href="#i-chevron-right"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="mobile-brand" href="index.html"><span class="brand-mark">s</span> sağlıcakla</a>
+          <div class="crumbs">Sağlıklı yaşam <i>/</i> <b>Spor</b></div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="day-switch">
+            <button class="icon-btn" id="prevDay" type="button" aria-label="Önceki gün"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+            <label class="date-pill" title="Tarih seç">
+              <svg class="ico"><use href="#i-calendar"/></svg>
+              <span id="shortDate">bugün</span>
+              <input id="dateSelector" type="date" aria-label="Antrenman tarihini seç">
+            </label>
+            <button class="icon-btn" id="nextDay" type="button" aria-label="Sonraki gün"><svg class="ico"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <button class="chip-btn" id="todayBtn" type="button">Bugüne dön</button>
+          <button class="icon-btn" id="themeButton" type="button" aria-label="Görünümü değiştir" title="Görünüm (T)"><svg class="ico"><use href="#i-moon"/></svg></button>
+          <a class="icon-btn" href="beslenme.html" title="Beslenme & ayarlar" aria-label="Beslenme & ayarlar"><svg class="ico"><use href="#i-leaf"/></svg></a>
+          <span class="top-avatar" aria-hidden="true">A</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span><span id="longDate">BUGÜN</span></div>
+            <h1><span id="greetingText">Bugün ne yapıyoruz?</span><span class="h1-spark"><svg class="ico"><use href="#i-sparkle"/></svg></span></h1>
+            <p class="subtitle">420 hareket; bölge, ekipman ve seviye filtreleriyle. Her kartta verim puanı ve bölge sıralaması var. Kaydettiğin dakikalar beslenme ekranındaki hareket özetine de işlenir.</p>
+          </div>
+        </section>
+
+        <div class="sport-stats">
+          <div class="stat-tile">
+            <span class="stat-icon"><svg class="ico"><use href="#i-clock"/></svg></span>
+            <div><b><span id="statMinutes">0</span> <small>dk</small></b><span>bugünkü süre</span></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-icon"><svg class="ico"><use href="#i-dumbbell"/></svg></span>
+            <div><b><span id="statSets">0</span> <small>set</small></b><span>toplam set</span></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-icon stat-icon--warm"><svg class="ico"><use href="#i-flame"/></svg></span>
+            <div><b><span id="statKcal">0</span> <small>kcal</small></b><span>yaklaşık yakım</span></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-icon stat-icon--warm"><svg class="ico"><use href="#i-trophy"/></svg></span>
+            <div><b><span id="statStreak">0</span> <small>gün</small></b><span>üst üste</span></div>
+          </div>
+        </div>
+
+        <!-- genel verim -->
+        <section class="panel panel-verim" id="verim">
+          <div class="verim-ring">
+            <svg viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="verim-track" cx="64" cy="64" r="55"/>
+              <circle class="verim-value" id="verimRing" cx="64" cy="64" r="55"/>
+            </svg>
+            <div class="verim-label"><b id="verimPct">%0</b><small>genel verim</small></div>
+          </div>
+          <div class="verim-body">
+            <div class="verim-head">
+              <div><span class="kicker">HAFTALIK DEĞERLENDİRME</span><h2>Bu haftaki verimin</h2></div>
+              <p id="verimNote">Henüz veri yok.</p>
+            </div>
+            <div class="verim-metrics" id="verimMetrics"></div>
+          </div>
+        </section>
+
+        <div class="grid">
+          <section class="panel panel-workouts" id="workouts">
+            <header class="panel-head">
+              <div><span class="kicker">GÜNLÜK KAYIT</span><h2>Bugünkü antrenmanlar</h2></div>
+              <button class="link-btn" id="addWorkoutBtn" type="button">Hareket ekle <svg class="ico"><use href="#i-plus"/></svg></button>
+            </header>
+            <div class="meal-list" id="workoutList"></div>
+            <div class="panel-actions">
+              <button class="btn btn-primary" id="addWorkoutBtn2" type="button"><svg class="ico"><use href="#i-plus"/></svg> Antrenman ekle</button>
+            </div>
+          </section>
+
+          <section class="panel panel-chart" id="chart">
+            <header class="panel-head">
+              <div><span class="kicker">RİTMİNİ GÖR</span><h2>Haftalık hareket</h2></div>
+              <span class="chip" id="chartWeek">Bu hafta</span>
+            </header>
+            <div class="chart-wrap">
+              <div class="chart-y"><span>90</span><span>60</span><span>30</span><span>0</span></div>
+              <div class="chart" id="weeklyChart"></div>
+            </div>
+            <div class="chart-legend">
+              <span><i></i> Antrenman dakikası</span>
+              <b id="weeklyTotal">0 dk</b>
+            </div>
+          </section>
+
+          <section class="panel panel-catalog" id="catalog">
+            <header class="panel-head catalog-head">
+              <div><span class="kicker">HAREKET KATALOĞU</span><h2>Ne yapacaksın?</h2></div>
+              <span class="catalog-count" id="catalogCount">— hareket</span>
+            </header>
+
+            <div class="catalog-tools">
+              <label class="search catalog-search">
+                <svg class="ico"><use href="#i-search"/></svg>
+                <input id="exSearch" type="search" placeholder="Hareket ara: şınav, squat, plank…" aria-label="Hareket ara">
+                <button id="clearExSearch" type="button" aria-label="Aramayı temizle"><svg class="ico"><use href="#i-x"/></svg></button>
+              </label>
+
+              <div class="filter-row" id="regionFilters" role="group" aria-label="Bölge filtresi"></div>
+
+              <div class="filter-selects">
+                <label class="select-wrap">
+                  <select id="levelFilter" aria-label="Seviye filtresi">
+                    <option value="0">Seviye: tümü</option>
+                    <option value="1">Başlangıç</option>
+                    <option value="2">Orta</option>
+                    <option value="3">İleri</option>
+                  </select>
+                  <svg class="ico"><use href="#i-chevron-right"/></svg>
+                </label>
+                <label class="select-wrap">
+                  <select id="equipFilter" aria-label="Ekipman filtresi">
+                    <option value="">Ekipman: tümü</option>
+                  </select>
+                  <svg class="ico"><use href="#i-chevron-right"/></svg>
+                </label>
+                <label class="select-wrap">
+                  <select id="typeFilter" aria-label="Tür filtresi">
+                    <option value="">Tür: tümü</option>
+                    <option value="strength">Kuvvet</option>
+                    <option value="hold">Süre / core</option>
+                    <option value="cardio">Kardiyo</option>
+                    <option value="mobility">Mobilite</option>
+                  </select>
+                  <svg class="ico"><use href="#i-chevron-right"/></svg>
+                </label>
+                <label class="select-wrap">
+                  <select id="sortFilter" aria-label="Sıralama">
+                    <option value="score">Sırala: verim</option>
+                    <option value="name">Sırala: isim</option>
+                    <option value="level">Sırala: seviye</option>
+                  </select>
+                  <svg class="ico"><use href="#i-chevron-right"/></svg>
+                </label>
+                <button class="chip-btn chip-btn--reset" id="resetFilters" type="button">Filtreleri temizle</button>
+              </div>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid"></div>
+            <div class="catalog-more">
+              <button class="btn btn-ghost" id="loadMore" type="button" hidden>Daha fazla göster <svg class="ico"><use href="#i-plus"/></svg></button>
+              <span class="catalog-hint" id="catalogHint"></span>
+            </div>
+            <div class="catalog-empty" id="catalogEmpty" hidden>
+              <svg class="ico"><use href="#i-search"/></svg>
+              <b>Bu filtreye uygun hareket yok</b>
+              <span>Bölge veya seviye filtresini değiştirmeyi dene.</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="footer-note">
+          <span>Hareket, mükemmel olmakla ilgili değil.</span>
+          <span>Bugün yaptığın kadarı yeterli. 🌿</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="Mobil menü">
+    <a class="tab is-active" href="#workouts"><svg class="ico"><use href="#i-pulse"/></svg><span>Antrenman</span></a>
+    <a class="tab" href="#verim"><svg class="ico"><use href="#i-target"/></svg><span>Verim</span></a>
+    <a class="tab" href="#catalog"><svg class="ico"><use href="#i-grid"/></svg><span>Hareket</span></a>
+    <a class="tab" href="beslenme.html"><svg class="ico"><use href="#i-leaf"/></svg><span>Beslenme</span></a>
+  </nav>
+
+  <dialog id="logDialog" class="dialog dialog-log">
+    <form method="dialog" id="logForm" novalidate>
+      <header class="dialog-head">
+        <div>
+          <span class="kicker" id="logKicker">ANTRENMAN</span>
+          <h2 id="logTitle">Şınav</h2>
+          <div class="log-meta" id="logMeta"></div>
+          <div class="log-verim" id="logVerim"></div>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+
+      <div class="dialog-body">
+        <div class="log-info">
+          <span class="log-emoji" id="logEmoji" aria-hidden="true">💪</span>
+          <div>
+            <p class="log-desc" id="logDesc"></p>
+            <p class="log-why" id="logWhy"></p>
+            <section class="exercise-efficiency" id="exerciseEfficiency" aria-label="Hareket verimliliği"></section>
+            <ol class="log-steps" id="logSteps"></ol>
+            <p class="log-tip" id="logTip"></p>
+          </div>
+        </div>
+
+        <div id="strengthFields">
+          <div class="form-grid">
+            <label class="field">Set<input name="sets" type="number" min="1" max="50" value="3"></label>
+            <label class="field" id="repsField">Tekrar<input name="reps" type="number" min="0" max="500" value="12"></label>
+            <label class="field">Ağırlık (kg, isteğe bağlı)<input name="weight" type="number" min="0" max="300" value="0"></label>
+            <label class="field">Süre (dk)<input name="minutes" type="number" min="1" max="600" value="10"></label>
+          </div>
+        </div>
+
+        <div id="cardioFields" class="hidden-fields">
+          <div class="form-grid">
+            <label class="field">Süre (dakika)<input name="cardioMinutes" type="number" min="1" max="600" value="30"></label>
+            <label class="field">Mesafe (km, isteğe bağlı)<input name="distance" type="number" min="0" max="500" step="0.1" value="0"></label>
+          </div>
+        </div>
+
+        <details class="exercise-settings" open>
+          <summary><span>⚙️ Hareket ayarları</span><small>Bu kayıt için özelleştir</small></summary>
+          <div class="form-grid">
+            <label class="field">Dinlenme (sn)<input name="restSeconds" type="number" min="0" max="900" step="15" value="90"></label>
+            <label class="field">Tempo<input name="tempo" maxlength="12" value="2-1-2" placeholder="Örn. 2-1-2"></label>
+            <label class="field">Set sonu eforu (RIR)<select name="rir"><option value="3">3 tekrar daha kalır</option><option value="2" selected>2 tekrar daha kalır</option><option value="1">1 tekrar daha kalır</option><option value="0">Tükenişe yakın</option></select></label>
+          </div>
+          <p class="hint">RIR, set sonunda düzgün formla yapabileceğin tahmini tekrar sayısıdır. Ağrı hissedersen hareketi bırak.</p>
+        </details>
+
+        <label class="field">Not<input name="note" maxlength="80" placeholder="Örn. 4. set zorladı"></label>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancelLog">Vazgeç</button>
+        <button class="btn btn-primary" id="saveLog" value="default">Kaydet <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastAction" class="toast-action" hidden><svg class="ico"><use href="#i-undo"/></svg> Geri al</button>
+  </div>
+
+  <script src="ortak/core.js"></script>
+  <script src="pwa-register.js"></script>
+</body>
+</html>
+

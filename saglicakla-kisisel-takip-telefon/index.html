@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7f2">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>SağlıcakLA — modül seçimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ortak/app.css">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c-.6-8 5.4-14.6 15.6-15.4C20 14.4 13.6 20.6 4 20Z"/><path d="M4 20c3.6-3.8 7.6-6.4 12.4-8.2"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M3 9.5v5M6.2 7.6v8.8M17.8 7.6v8.8M21 9.5v5M6.2 12h11.6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.6 12h14M13.2 6.4l5.4 5.6-5.4 5.6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.9A8.7 8.7 0 0 1 9.1 3.6a8.9 8.9 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2l1.9 5.6 5.7 1.9-5.7 1.9L12 18.2l-1.9-5.6L4.4 10.7l5.7-1.9Z"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"><i class="glow glow-a"></i><i class="glow glow-b"></i></div>
+
+  <div class="launcher">
+    <header class="launch-head">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">s</span>
+        <span class="brand-text">sağlıcak<span>la</span></span>
+      </a>
+      <button class="icon-btn" id="themeButton" type="button" aria-label="Görünümü değiştir" title="Görünüm (T)">
+        <svg class="ico"><use href="#i-moon"/></svg>
+      </button>
+    </header>
+
+    <main class="launch-main">
+      <section class="launch-intro">
+        <span class="eyebrow"><span class="live-dot"></span><span id="longDate">BUGÜN</span></span>
+        <h1>Hangi alanla<br>devam edelim<span class="launch-dot">.</span></h1>
+        <p class="launch-sub">İki ayrı modül, tek ortak veri. Hangi kapıdan girersen gir, günün aynı yerden devam eder.</p>
+
+        <div class="launch-stats">
+          <div><b id="statCal">0</b><span>kcal alındı</span></div>
+          <div><b id="statWater">0</b><span>bardak su</span></div>
+          <div><b id="statMove">0</b><span>dk hareket</span></div>
+        </div>
+
+        <a class="resume" id="resumeBtn" href="spor.html" hidden>
+          <span>Son kaldığın yerden devam</span>
+          <b id="resumeName">Spor</b>
+          <svg class="ico"><use href="#i-arrow-right"/></svg>
+        </a>
+      </section>
+
+      <section class="launch-cards" aria-label="Modüller">
+        <a class="module-card" href="beslenme.html" data-module="beslenme">
+          <span class="module-icon"><svg class="ico"><use href="#i-leaf"/></svg></span>
+          <span class="module-copy">
+            <b>Beslenme &amp; Günlük</b>
+            <small>Öğünler, su, alışkanlıklar, günün ilerlemesi</small>
+          </span>
+          <span class="module-go"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+          <kbd class="module-key">1</kbd>
+        </a>
+
+        <a class="module-card module-card--sport" href="spor.html" data-module="spor">
+          <span class="module-icon"><svg class="ico"><use href="#i-dumbbell"/></svg></span>
+          <span class="module-copy">
+            <b>Spor &amp; Hareket</b>
+            <small>Hareket seç, set/tekrar ya da süre kaydet, haftanı gör</small>
+          </span>
+          <span class="module-go"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+          <kbd class="module-key">2</kbd>
+        </a>
+
+        <p class="launch-note">
+          <svg class="ico"><use href="#i-sparkle"/></svg>
+          Kayıtlar bu tarayıcıda; modüller arasında otomatik paylaşılır.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+
+  <script src="ortak/core.js"></script>
+  <script>
+    (() => {
+      const { state, today, fmt, dayLabel, applyTheme, toggleTheme, weekdayKey, num } = SK;
+      const LAST = 'saglicakla-last-module';
+      const NAMES = { beslenme: 'Beslenme', spor: 'Spor' };
+
+      applyTheme();
+      document.getElementById('longDate').textContent =
+        'BUGÜN · ' + dayLabel(today).toLocaleUpperCase('tr-TR');
+
+      const day = state.days[today] || {};
+      const calories = (day.meals || []).reduce((a, m) => a + num(m.cal), 0);
+      document.getElementById('statCal').textContent = fmt(calories);
+      document.getElementById('statWater').textContent = fmt(day.water || 0);
+      document.getElementById('statMove').textContent = fmt((day.minutes || {})[weekdayKey(today)] || 0);
+
+      // son kaldığın modül
+      let last = null;
+      try { last = localStorage.getItem(LAST); } catch { /* yoksay */ }
+      if (last && NAMES[last]) {
+        const btn = document.getElementById('resumeBtn');
+        btn.href = last === 'spor' ? 'spor.html' : 'beslenme.html';
+        document.getElementById('resumeName').textContent = NAMES[last];
+        btn.hidden = false;
+        document.querySelector(`.module-card[data-module="${last}"]`)?.classList.add('is-last');
+      }
+
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.addEventListener('click', () => {
+          try { localStorage.setItem(LAST, card.dataset.module); } catch { /* yoksay */ }
+        });
+      });
+
+      document.getElementById('themeButton').addEventListener('click', () => {
+        const dark = toggleTheme();
+        SK.toast(dark ? 'Koyu görünüm açık 🌙' : 'Açık görünüm açık ☀️', { duration: 1600 });
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.key === '1') location.href = 'beslenme.html';
+        if (event.key === '2') location.href = 'spor.html';
+        if (event.key.toLowerCase() === 't') document.getElementById('themeButton').click();
+      });
+    })();
+  </script>
+  <script src="pwa-register.js"></script>
+</body>
+</html>

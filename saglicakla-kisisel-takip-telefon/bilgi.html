@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f9a76">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="description" content="SağlıcakLA bilgi merkezi: kalori, BMR, aktivite ve sürdürülebilir alışkanlıklar hakkında temel bilgiler.">
+  <title>SağlıcakLA — Bilgi merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ortak/app.css">
+</head>
+<body>
+  <main class="info-shell">
+    <header class="info-top">
+      <div>
+        <span class="kicker">BİLGİ MERKEZİ</span>
+        <h1>Rakamların arkasındaki mantık</h1>
+        <p>Kalori, BMR ve aktivite hesapları kesin ölçüm değildir. Bu kısa rehber, uygulamadaki tahminleri doğru yorumlamana ve daha sürdürülebilir kararlar vermene yardımcı olur.</p>
+      </div>
+      <a class="btn btn-ghost info-back" href="beslenme.html">← Günlüğe dön</a>
+    </header>
+
+    <section class="info-grid" aria-label="Sağlık bilgileri">
+      <details class="info-card" open><summary data-number="01">Kalori nedir?</summary><p>Kalori, yiyecek ve içeceklerden aldığın; vücudunun ise yaşamak, hareket etmek ve sindirmek için kullandığı enerji birimidir. Günlük ağırlık değişimi tek güne değil, haftalar boyunca oluşan enerji dengesine bağlıdır.</p></details>
+      <details class="info-card"><summary data-number="02">BMR ve RMR neyi anlatır?</summary><p>BMR/RMR, dinlenirken nefes alma, dolaşım ve vücut ısısı gibi temel işler için harcadığın tahmini enerjidir. Uygulama yaş, cinsiyet, boy ve kilodan Mifflin–St Jeor formülüyle bir başlangıç tahmini üretir; laboratuvar ölçümü değildir.</p></details>
+      <details class="info-card"><summary data-number="03">Neden iki kişi aynı aktivitede farklı kalori yakar?</summary><p>Aktivite maliyeti vücut ağırlığı, tempo, kondisyon, eğim, su sıcaklığı ve hareket verimine göre değişir. Bu yüzden 100 kg ve 76 kg iki kişi aynı süre yürüse bile tahminleri aynı olmaz. Uygulama ağırlığı hesaba katar; diğer farkları tam ölçemez.</p></details>
+      <details class="info-card"><summary data-number="04">Aktivite kalorisi nasıl hesaplanır?</summary><p>Her aktivite için MET adı verilen yaklaşık yoğunluk değeri kullanılır. Tahmin, MET × kilo(kg) × süre(saat) mantığıyla oluşur. Yürüyüş, koşu, bisiklet ve yüzme için farklı MET değerleri vardır; kaydı “yaklaşık” olarak değerlendir.</p></details>
+      <details class="info-card"><summary data-number="05">Net kalori nedir?</summary><p>Net kalori, gün içinde kaydettiğin besin kalorilerinden kaydedilmiş aktivite harcamasının çıkarılmasıyla gösterilir. Bu, günlüğü okumayı kolaylaştıran bir göstergedir; bütün günkü toplam enerji harcamasının klinik ölçümü değildir.</p></details>
+      <details class="info-card"><summary data-number="06">Kilo vermek için hedef nasıl okunmalı?</summary><p>Uygulama, profilde “kilo vermek” seçilirse bakım tahmininden ılımlı bir farkla günlük hedef önerir. Aşırı düşük hedefler sürdürülebilir olmayabilir. Açlık, yorgunluk, performans düşüşü veya düzensiz yeme olursa hedefi sağlık profesyoneliyle gözden geçir.</p></details>
+      <details class="info-card"><summary data-number="07">Protein, karbonhidrat ve yağ neden takip edilir?</summary><p>Protein dokuların korunmasına ve tokluk hissine katkı sunar; karbonhidrat özellikle hareket için hızlı enerji sağlar; yağ ise hormonlar ve yağda çözünen vitaminler için gereklidir. Tek bir makroyu sıfırlamak yerine toplam beslenme düzenine bakmak daha anlamlıdır.</p></details>
+      <details class="info-card"><summary data-number="08">Yağ oranı neden isteğe bağlı?</summary><p>Vücut yağ oranı ölçüm yöntemi ve hidrasyon durumundan etkilenebilir; çoğu kişi için bilinmesi şart değildir. Bu uygulamada onu zorunlu tutmuyoruz. Yaş, cinsiyet, boy ve kilo temel hedef tahminini oluşturmak için yeterli başlangıç bilgisidir.</p></details>
+      <details class="info-card"><summary data-number="09">Adım, yürüyüş ve antrenmanı iki kez saymamak</summary><p>Telefon/adım sayar verisi ile ayrı aktivite kaydı aynı hareketi temsil edebilir. Bu nedenle yürüyüşü hem yüksek adım hem de uzun aktivite olarak kaydediyorsan sonuç şişebilir. Uygulama adımı hedef takibinde, aktiviteyi ise enerji tahmininde ayrı gösterir.</p></details>
+      <details class="info-card"><summary data-number="10">En yararlı kullanım biçimi nedir?</summary><p>Ölçümlerin her gün kusursuz olmasına çalışma. Öğünleri, süreleri ve haftalık eğilimleri tutarlı kaydet; sonra 2–4 haftalık ortalamalara bak. Uyku, ilaçlar, sağlık durumu, stres ve antrenman yükü sonuçları etkileyebilir.</p></details>
+    </section>
+
+    <aside class="info-disclaimer"><strong>Önemli:</strong> Bu uygulama eğitim ve kişisel takip amaçlıdır; teşhis, tedavi veya kişiye özel tıbbi beslenme önerisi vermez. Hamilelik, emzirme, 18 yaş altı kullanım, kronik hastalık, yeme bozukluğu öyküsü ya da düzenli ilaç kullanımı gibi durumlarda hedefleri bir hekim veya diyetisyenle belirle.</aside>
+  </main>
+  <script src="pwa-register.js"></script>
+</body>
+</html>
