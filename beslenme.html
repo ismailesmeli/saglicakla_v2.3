@@ -1,0 +1,525 @@
+﻿<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111815" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="description" content="SağlıcakLA — beslenme, su, hareket ve alışkanlıklarını tek yerde, kendi ritminde takip et.">
+  <title>SağlıcakLA — iyi hisset, kendi ritminde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ortak/app.css">
+  <script src="beslenme.js" defer></script>
+</head>
+<body data-view="overview">
+  <!-- ============ ikon kütüphanesi ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c-.6-8 5.4-14.6 15.6-15.4C20 14.4 13.6 20.6 4 20Z"/><path d="M4 20c3.6-3.8 7.6-6.4 12.4-8.2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.8 12.4h4.1l2.3-6 4.2 11.6 2.4-5.6h5.4"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.8-5.3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M9.4 20V5"/><path d="M14.8 20v-6.4"/><path d="M20.2 20V8.6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.9A8.7 8.7 0 0 1 9.1 3.6a8.9 8.9 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.5h9M17.6 7.5h2.4"/><circle cx="15.2" cy="7.5" r="2.4"/><path d="M4 12h3.4M11.8 12h8.2"/><circle cx="9.4" cy="12" r="2.4"/><path d="M4 16.5h11.2M19.6 16.5h.4"/><circle cx="17.2" cy="16.5" r="2.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.4" rx="3.2"/><path d="M8.2 2.9v3.6M15.8 2.9v3.6M3.6 10.2h16.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.4 12h13.2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.2 19.8h3.9L20 7.9l-3.9-3.9L4.2 15.9v3.9Z"/><path d="M14.3 5.8l3.9 3.9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.2 7h15.6M9.4 7V4.8h5.2V7M6.2 7l.9 13h9.8l.9-13"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.6 8.4h3.2l1.5-2.2h7.4l1.5 2.2h3.2v11H3.6Z"/><circle cx="12" cy="13.4" r="3.3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2l1.9 5.6 5.7 1.9-5.7 1.9L12 18.2l-1.9-5.6L4.4 10.7l5.7-1.9Z"/><path d="M18.4 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3.6 4.2 6.1 6.9 6.1 9.9a6.1 6.1 0 0 1-12.2 0c0-3 2.5-5.7 6.1-9.9Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.6 12h14M13.2 6.4l5.4 5.6-5.4 5.6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.4 5.6L8 12l6.4 6.4"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.6 5.6L16 12l-6.4 6.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4a4.3 4.3 0 0 1 .5-8.6 5.8 5.8 0 0 1 11 1.7 3.6 3.6 0 0 1-.6 6.9Z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.4a4.6 4.6 0 0 0 6.8 0"/><path d="M9.2 9.6v.02M14.8 9.6v.02"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="13.2" cy="4.5" r="1.8"/><path d="M13.2 6.6l-1.3 5"/><path d="M12.4 8.4l3 2M12.4 8.4l-3 1.7"/><path d="M11.9 11.6l2.7 2.9-.5 4.6"/><path d="M11.9 11.6l-2.6 3-1.6 3.3"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.4 11.6h17.2a8.6 8.6 0 0 1-17.2 0Z"/><path d="M8 8.2c0-1.6 1.1-2.1 1.6-3.2M12.2 8.2c0-1.6 1.1-2.1 1.6-3.2M16.4 8.2c0-1.6 1.1-2.1 1.6-3.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v11.4M7.6 10.8L12 15.2l4.4-4.4M4.4 20.2h15.2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.4V4M7.6 8.4L12 4l4.4 4.4M4.4 20.2h15.2"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4.2 11.4h9.6a5.6 5.6 0 1 1 0 11.2"/><path d="M8.2 7.4l-4 4 4 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.9"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M3 9.5v5M6.2 7.6v8.8M17.8 7.6v8.8M21 9.5v5M6.2 12h11.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.2 5.4A3.4 3.4 0 0 1 7.6 2h11.1v17.4H7.6a3.4 3.4 0 0 0-3.4 3.4Z"/><path d="M4.2 5.4v16M8.1 6.6h7.1M8.1 10.2h7.1"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"><i class="glow glow-a"></i><i class="glow glow-b"></i></div>
+
+  <div class="app-shell">
+    <!-- ============ yan menü ============ -->
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="SağlıcakLA ana sayfa">
+        <span class="brand-mark">s</span>
+        <span class="brand-text">sağlıcak<span>la</span></span>
+      </a>
+
+      <div class="module-switch" aria-label="Modül seçimi">
+        <a class="is-on" href="beslenme.html"><svg class="ico"><use href="#i-leaf"/></svg> Beslenme</a>
+        <a href="spor.html"><svg class="ico"><use href="#i-dumbbell"/></svg> Spor</a>
+      </div>
+
+      <nav class="nav" aria-label="Ana menü">
+        <span class="nav-label">MENÜ</span>
+        <button class="nav-item is-active" data-view="overview" type="button"><svg class="ico"><use href="#i-grid"/></svg><span>Genel Bakış</span></button>
+        <button class="nav-item" data-view="nutrition" type="button"><svg class="ico"><use href="#i-leaf"/></svg><span>Beslenme</span></button>
+        <button class="nav-item" data-view="movement" type="button"><svg class="ico"><use href="#i-pulse"/></svg><span>Hareket</span></button>
+        <button class="nav-item" data-view="habits" type="button"><svg class="ico"><use href="#i-check-circle"/></svg><span>Alışkanlıklar</span></button>
+        <button class="nav-item" data-view="insights" type="button"><svg class="ico"><use href="#i-chart"/></svg><span>İlerlemem</span></button>
+        <a class="nav-item nav-link" href="bilgi.html"><svg class="ico"><use href="#i-book"/></svg><span>Bilgi merkezi</span></a>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="tip-card">
+          <span class="tip-icon"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+          <p>Küçük adımlar da ilerlemedir.</p>
+          <small>Bugün kendine nazik davran.</small>
+        </div>
+        <button class="profile-mini" id="profileBtn" type="button">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><b id="profileName">Merhaba!</b><small>Kişisel alanım</small></span>
+          <svg class="ico profile-arrow"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ ana alan ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="mobile-brand" href="#overview"><span class="brand-mark">s</span> sağlıcakla</a>
+          <div class="crumbs">Sağlıklı yaşam <i>/</i> <b id="pageName">Genel Bakış</b></div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="day-switch">
+            <button class="icon-btn" id="prevDay" type="button" aria-label="Önceki gün"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+            <label class="date-pill" title="Tarih seç">
+              <svg class="ico"><use href="#i-calendar"/></svg>
+              <span id="shortDate">bugün</span>
+              <input id="dateSelector" type="date" aria-label="Kayıt tarihini seç">
+            </label>
+            <button class="icon-btn" id="nextDay" type="button" aria-label="Sonraki gün"><svg class="ico"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <button class="chip-btn" id="todayBtn" type="button">Bugüne dön</button>
+          <button class="icon-btn" id="themeButton" type="button" aria-label="Görünümü değiştir" title="Görünüm (T)"><svg class="ico"><use href="#i-moon"/></svg></button>
+          <a class="icon-btn" href="bilgi.html" aria-label="Bilgi merkezi" title="Bilgi merkezi"><svg class="ico"><use href="#i-book"/></svg></a>
+          <button class="icon-btn" id="settingsButton" type="button" aria-label="Ayarlar" title="Ayarlar"><svg class="ico"><use href="#i-gear"/></svg></button>
+          <a class="icon-btn" href="spor.html" title="Spor modülü" aria-label="Spor modülü"><svg class="ico"><use href="#i-dumbbell"/></svg></a>
+          <span class="top-avatar" aria-hidden="true">A</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- selamlama -->
+        <section class="hero" data-page="overview">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span><span id="longDate">BUGÜN</span></div>
+            <h1><span id="greetingText">Günaydın</span><span class="h1-spark"><svg class="ico"><use href="#i-sparkle"/></svg></span></h1>
+            <p class="subtitle">Kendin için ayırdığın bu zamanı kutla. Bugün nasıl hissediyorsun?</p>
+          </div>
+
+          <div class="hero-side">
+            <div class="mood-card">
+              <div class="mood-head"><span>Bugünkü enerjim</span><small id="moodCaption">Birini seç</small></div>
+              <div class="mood-row">
+                <button class="mood-choice" data-mood="Düşük" type="button" aria-label="Düşük enerji"><svg class="ico"><use href="#i-cloud"/></svg></button>
+                <button class="mood-choice" data-mood="Sakin" type="button" aria-label="Sakin"><svg class="ico"><use href="#i-sun"/></svg></button>
+                <button class="mood-choice" data-mood="İyi" type="button" aria-label="İyi"><svg class="ico"><use href="#i-smile"/></svg></button>
+                <button class="mood-choice" data-mood="Harika" type="button" aria-label="Harika"><svg class="ico"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+
+            <div class="day-progress">
+              <div class="dp-head"><span>Günün ilerlemesi</span><b id="dayProgressLabel">%0</b></div>
+              <div class="dp-track"><span id="dayProgress"></span></div>
+            </div>
+          </div>
+
+          <aside class="profile-cta" id="profileCta">
+            <span class="kicker">KİŞİSEL BAŞLANGIÇ</span>
+            <b>Hedefini kendine göre hesaplayalım</b>
+            <p>Yaş, cinsiyet, boy ve kilo bilgilerinle günlük hedefin ve aktivite tahminlerin kişiselleşsin.</p>
+            <button class="btn btn-primary btn-sm" id="startProfile" type="button">Profilimi oluştur</button>
+          </aside>
+        </section>
+
+        <div class="grid">
+          <!-- beslenme -->
+          <section class="panel panel-nutrition" data-page="overview nutrition">
+            <header class="panel-head">
+              <div><span class="kicker">GÜNÜN DENGESİ</span><h2>Beslenme özeti</h2></div>
+              <button class="link-btn" data-view="nutrition" type="button">Detaylar <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+            </header>
+
+            <div class="nutrition-body">
+              <div class="ring-wrap">
+                <svg class="calorie-ring" viewBox="0 0 200 200" role="img" aria-label="Günlük kalori ilerlemesi">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#8ed0aa"/>
+                      <stop offset=".55" stop-color="#4f9a76"/>
+                      <stop offset="1" stop-color="#2f6b4f"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="100" cy="100" r="78"/>
+                  <circle class="ring-value" id="calorieRing" cx="100" cy="100" r="78"/>
+                </svg>
+                <div class="ring-label"><span>NET ALINAN</span><strong id="calories">0</strong><small>kcal</small></div>
+              </div>
+
+              <div class="nutrition-meta">
+                <div class="target-row"><span>Günlük net hedef</span><b><span id="targetCalories">2.000</span> kcal</b></div>
+                <div class="bar"><span id="calorieBar"></span></div>
+                <p class="hint"><b id="leftCalories">2.000</b> <span id="calorieStatus">kcal hedefe kalan</span></p>
+                <div class="energy-balance" aria-label="Günlük enerji dengesi">
+                  <span>Yemekten <b id="takenCalories">0</b> kcal</span>
+                  <span>Aktiviteden <b id="burnedCalories">0</b> kcal</span>
+                </div>
+
+                <div class="macro-list">
+                  <div class="macro">
+                    <div class="macro-top"><span class="dot protein"></span><b>Protein</b><span class="macro-val"><i id="protein">0</i><small id="proteinTarget"> / 100 g</small></span></div>
+                    <div class="bar"><span id="proteinBar" class="protein-fill"></span></div>
+                  </div>
+                  <div class="macro">
+                    <div class="macro-top"><span class="dot carbs"></span><b>Karbonhidrat</b><span class="macro-val"><i id="carbs">0</i><small id="carbsTarget"> / 220 g</small></span></div>
+                    <div class="bar"><span id="carbsBar" class="carbs-fill"></span></div>
+                  </div>
+                  <div class="macro">
+                    <div class="macro-top"><span class="dot fat"></span><b>Yağ</b><span class="macro-val"><i id="fat">0</i><small id="fatTarget"> / 70 g</small></span></div>
+                    <div class="bar"><span id="fatBar" class="fat-fill"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button class="btn btn-primary" data-go="nutrition" type="button"><svg class="ico"><use href="#i-plus"/></svg> Öğün ekle</button>
+            </div>
+          </section>
+
+          <!-- su -->
+          <section class="panel panel-water" data-page="nutrition">
+            <header class="panel-head">
+              <div><span class="kicker">SU TAKİBİ</span><h2>Su molası</h2></div>
+              <span class="chip"><svg class="ico"><use href="#i-drop"/></svg><span id="waterBadge">0 / 8</span></span>
+            </header>
+            <p class="hint">Gün içinde küçük yudumlar iyi gelir.</p>
+
+            <div class="water-body">
+              <div class="glass" role="img" aria-label="Su bardağı doluluk göstergesi">
+                <div class="glass-fill" id="waterFill"><span class="wave"></span></div>
+                <div class="glass-label"><b id="waterCount">0</b><small>/ <span id="waterTarget">8</span> bardak</small></div>
+              </div>
+
+              <div class="water-meta">
+                <p class="water-amount"><b id="waterMl">0</b> ml içtin</p>
+                <div class="water-dots" id="waterDots" role="group" aria-label="Bardak sayısı"></div>
+                <div class="water-controls">
+                  <button class="icon-btn icon-btn--soft" id="removeWater" type="button" aria-label="Bir bardak azalt"><svg class="ico"><use href="#i-minus"/></svg></button>
+                  <button class="btn btn-water" id="addWater" type="button"><svg class="ico"><use href="#i-plus"/></svg> Bardak</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- öğünler -->
+          <section class="panel panel-meals" data-page="nutrition">
+            <header class="panel-head">
+              <div><span class="kicker">GÜNLÜK KAYITLAR</span><h2>Öğünlerin</h2></div>
+              <button class="link-btn" id="recipeButton" type="button">Yemek ara <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+            </header>
+
+            <label class="search">
+              <svg class="ico"><use href="#i-search"/></svg>
+              <input id="mealSearch" type="search" placeholder="Öğünlerinde ara" aria-label="Öğünlerinde ara">
+              <button id="clearMealSearch" type="button" aria-label="Aramayı temizle"><svg class="ico"><use href="#i-x"/></svg></button>
+            </label>
+
+            <div class="meal-list" id="mealList"></div>
+
+            <div class="meal-actions">
+              <button class="btn btn-ghost" id="addMeal" type="button"><svg class="ico"><use href="#i-plus"/></svg> Yeni öğün</button>
+              <button class="btn btn-ghost btn-ai" id="photoMealButton" type="button"><svg class="ico"><use href="#i-camera"/></svg> Fotoğraftan tahmin</button>
+            </div>
+          </section>
+
+          <!-- hareket -->
+          <section class="panel panel-activity" data-page="overview movement">
+            <header class="panel-head">
+              <div><span class="kicker">HAREKET &amp; İYİLİK</span><h2>Bugün kendin için</h2></div>
+              <span class="chip" id="minutesChip"><svg class="ico"><use href="#i-clock"/></svg><span id="minutesToday">0 dk</span></span>
+            </header>
+
+            <div class="steps">
+              <span class="steps-icon"><svg class="ico"><use href="#i-steps"/></svg></span>
+              <div class="steps-copy"><span>Adım sayısı</span><b><span id="steps">0</span> <small id="stepsTarget">/ 8.000 adım</small></b></div>
+              <div class="mini-ring">
+                <svg viewBox="0 0 56 56"><circle class="mini-track" cx="28" cy="28" r="22"/><circle class="mini-value" id="stepsRing" cx="28" cy="28" r="22"/></svg>
+                <span id="stepsPercent">0%</span>
+              </div>
+            </div>
+
+            <div class="note">
+              <span class="note-icon"><svg class="ico"><use href="#i-sun"/></svg></span>
+              <div><b>Biraz hareket iyi gelir</b><small>10 dakikalık bir yürüyüşle başlayabilirsin.</small></div>
+            </div>
+
+            <div class="week-mini">
+              <div><b id="weekDays">0</b><span>gün hareket</span></div>
+              <div><b id="weekMinutesTotal">0</b><span>dakika</span></div>
+              <div><b id="weekAvg">0</b><span>günlük ort.</span></div>
+            </div>
+
+            <div class="activity-balance"><span>Bugün aktiviteden</span><b id="activityBurned">0 kcal</b><small>Kişisel kilo bilgine göre tahmin</small></div>
+            <div class="activity-list" id="activityList" aria-live="polite"></div>
+
+            <button class="btn btn-outline" data-go="movement" type="button">Aktivite ekle <svg class="ico"><use href="#i-plus"/></svg></button>
+          </section>
+
+          <!-- alışkanlıklar -->
+          <section class="panel panel-habits" data-page="overview habits">
+            <header class="panel-head">
+              <div><span class="kicker">KENDİME SÖZÜM</span><h2>Günlük alışkanlıklar</h2></div>
+              <span class="chip" id="habitCount">0 / 3</span>
+            </header>
+            <div class="habit-progress"><span id="habitProgress"></span></div>
+            <div class="habit-list" id="habitList"></div>
+            <button class="btn btn-ghost" id="addHabit" type="button"><svg class="ico"><use href="#i-plus"/></svg> Alışkanlık ekle</button>
+          </section>
+
+          <!-- grafik -->
+          <section class="panel panel-trend" data-page="movement insights">
+            <header class="panel-head">
+              <div><span class="kicker">RİTMİNİ GÖR</span><h2>Hareket geçmişin</h2></div>
+              <label class="select-wrap">
+                <select id="trendRange" aria-label="Grafik zaman aralığı">
+                  <option value="week">Bu hafta</option>
+                  <option value="month">Bu ay</option>
+                </select>
+                <svg class="ico"><use href="#i-chevron-right"/></svg>
+              </label>
+            </header>
+
+            <div class="chart-wrap">
+              <div class="chart-y"><span>60</span><span>40</span><span>20</span><span>0</span></div>
+              <div class="chart" id="weeklyChart"></div>
+            </div>
+
+            <div class="chart-legend">
+              <span><i></i> Hareket dakikası</span>
+              <b id="weeklyTotal">Bu hafta: 0 dk</b>
+            </div>
+          </section>
+        </div>
+
+        <footer class="footer-note">
+          <span>İyi hissetmek bir yarış değil.</span>
+          <span>Bugün kendin için yaptığın her şey yeterli. 🌿</span>
+          <span class="kbd-hint">Kısayollar: <kbd>1</kbd>–<kbd>5</kbd> gezin · <kbd>N</kbd> yeni öğün · <kbd>W</kbd> su · <kbd>T</kbd> tema</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- mobil alt menü -->
+  <nav class="tabbar" aria-label="Mobil menü">
+    <button class="tab is-active" data-view="overview" type="button"><svg class="ico"><use href="#i-grid"/></svg><span>Genel</span></button>
+    <button class="tab" data-view="nutrition" type="button"><svg class="ico"><use href="#i-leaf"/></svg><span>Beslenme</span></button>
+    <button class="tab" data-view="movement" type="button"><svg class="ico"><use href="#i-pulse"/></svg><span>Hareket</span></button>
+    <button class="tab" data-view="habits" type="button"><svg class="ico"><use href="#i-check-circle"/></svg><span>Alışkanlık</span></button>
+    <button class="tab" data-view="insights" type="button"><svg class="ico"><use href="#i-chart"/></svg><span>İlerleme</span></button>
+    <a class="tab" href="bilgi.html"><svg class="ico"><use href="#i-book"/></svg><span>Bilgi</span></a>
+  </nav>
+
+  <!-- ============ öğün / aktivite / alışkanlık ============ -->
+  <dialog id="entryDialog" class="dialog">
+    <form method="dialog" id="entryForm" novalidate>
+      <header class="dialog-head">
+        <div><span class="kicker" id="dialogKicker">YENİ KAYIT</span><h2 id="dialogTitle">Öğün ekle</h2></div>
+        <button class="close-btn" value="cancel" type="button" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+
+      <div class="dialog-body">
+        <div id="mealFields">
+          <label class="field">Öğün adı
+            <input name="name" placeholder="Örn. Avokadolu tost" maxlength="60" required>
+          </label>
+          <div class="inline-actions" style="margin:8px 0 12px">
+            <button type="button" class="btn btn-ghost btn-sm" id="estimateMealText">✨ Yemek adından besinleri bul</button>
+            <small id="mealAiStatus" class="api-status" aria-live="polite"></small>
+          </div>
+          <div class="form-grid">
+            <label class="field">Kalori (kcal)<input name="cal" type="number" min="0" max="10000" value="250" required></label>
+            <label class="field">Protein (g)<input name="protein" type="number" min="0" max="1000" value="12"></label>
+            <label class="field">Karbonhidrat (g)<input name="carbs" type="number" min="0" max="1000" value="30"></label>
+            <label class="field">Yağ (g)<input name="fat" type="number" min="0" max="1000" value="8"></label>
+          </div>
+        </div>
+
+        <div id="activityFields" class="hidden-fields">
+          <label class="field">Aktivite türü
+            <select name="activityType" id="activityType">
+              <option value="walk">Tempolu yürüyüş</option><option value="run">Koşu</option><option value="bike">Bisiklet</option><option value="swim">Yüzme</option><option value="strength">Kuvvet antrenmanı</option><option value="other">Diğer</option>
+            </select>
+          </label>
+          <label class="field">Kısa not (isteğe bağlı)<input name="activityName" placeholder="Örn. sahil yürüyüşü" maxlength="60"></label>
+          <div class="form-grid">
+            <label class="field">Süre (dakika)<input name="minutes" type="number" min="1" max="600" value="20"></label>
+            <label class="field">Adım (isteğe bağlı)<input name="stepAdd" type="number" min="0" max="100000" value="0"></label>
+          </div>
+          <p class="estimate-note" id="activityEstimate">Kişisel kalori tahmini için profilini doldur.</p>
+        </div>
+
+        <div id="habitFields" class="hidden-fields">
+          <label class="field">Alışkanlık adı<input name="habitName" placeholder="Örn. 10 dakika kitap oku" maxlength="60"></label>
+        </div>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancelDialog">Vazgeç</button>
+        <button class="btn btn-primary" id="saveEntry" value="default">Kaydet <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ ayarlar ============ -->
+  <dialog id="settingsDialog" class="dialog dialog-settings">
+    <form method="dialog" id="settingsForm" novalidate>
+      <header class="dialog-head">
+        <div><span class="kicker">KİŞİSEL ALANIN</span><h2>Ayarlar ve hedefler</h2></div>
+        <button class="close-btn" value="cancel" type="button" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+
+      <div class="dialog-body settings-body">
+        <section class="settings-section profile-section">
+          <h3>Kişisel profil ve enerji hesabı</h3>
+          <p>Bu bilgiler günlük net kalori hedefini ve aktivite tahminlerini kişiselleştirir. Vücut yağ oranı isteğe bağlıdır.</p>
+          <div class="form-grid">
+            <label class="field">Yaş<input name="profileAge" type="number" min="18" max="100" inputmode="numeric" placeholder="Örn. 29"></label>
+            <label class="field">Cinsiyet<select name="profileSex"><option value="">Seçiniz</option><option value="female">Kadın</option><option value="male">Erkek</option></select></label>
+            <label class="field">Boy (cm)<input name="profileHeight" type="number" min="120" max="230" inputmode="numeric" placeholder="Örn. 172"></label>
+            <label class="field">Kilo (kg)<input name="profileWeight" type="number" min="30" max="350" step="0.1" inputmode="decimal" placeholder="Örn. 76"></label>
+            <label class="field">Yağ oranı (%) <small>isteğe bağlı</small><input name="profileBodyFat" type="number" min="2" max="70" step="0.1" inputmode="decimal" placeholder="Bilmiyorsan boş bırak"></label>
+            <label class="field">Hedef<select name="profileGoal"><option value="lose">Kilo vermek</option><option value="maintain">Kiloyu korumak</option><option value="gain">Kilo almak</option></select></label>
+          </div>
+          <div class="profile-estimate" id="profileEstimate">Profilini kaydedince BMR, tahmini günlük enerji ihtiyacı ve önerilen hedef burada görünür.</div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Günlük hedeflerin</h3>
+          <p>Profil bilgilerin doluysa bu alanlar otomatik önerilir; istersen kendin değiştirebilirsin.</p>
+          <div class="form-grid">
+            <label class="field">Kalori (kcal)<input name="targetCalories" type="number" min="500" max="10000"></label>
+            <label class="field">Protein (g)<input name="targetProtein" type="number" min="0" max="1000"></label>
+            <label class="field">Karbonhidrat (g)<input name="targetCarbs" type="number" min="0" max="1000"></label>
+            <label class="field">Yağ (g)<input name="targetFat" type="number" min="0" max="1000"></label>
+            <label class="field">Su (bardak)<input name="targetWater" type="number" min="1" max="30"></label>
+            <label class="field">Adım sayısı<input name="targetSteps" type="number" min="100" max="100000"></label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Yapay zekâ sağlayıcısı</h3>
+          <p>Yemek adı ve fotoğraf tahmini için Gemini veya Grok seç. Anahtar tarayıcı depolamasında tutulur; API çağrıları sağlayıcıya gider. Veriler yaklaşık tahmindir.</p>
+          <label class="field">Sağlayıcı<select name="aiProvider"><option value="gemini">Google Gemini</option><option value="grok">xAI Grok</option></select></label>
+          <label class="field">Gemini API anahtarı<input name="geminiApiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+          <label class="field">Grok API anahtarı<input name="grokApiKey" type="password" autocomplete="off" placeholder="xAI API anahtarı"></label>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="toggleApiKey">Göster</button>
+            <a class="text-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Gemini anahtarı al</a>
+            <a class="text-link" href="https://console.x.ai/" target="_blank" rel="noreferrer">Grok anahtarı al</a>
+          </div>
+          <small id="apiStatus" class="api-status">Anahtar eklenmedi</small>
+        </section>
+
+        <section class="settings-section">
+          <h3>Verilerini koru</h3>
+          <p>Tüm kayıtlarını JSON dosyası olarak yedekle veya geri yükle.</p>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="exportData"><svg class="ico"><use href="#i-download"/></svg> Yedek indir</button>
+            <label class="btn btn-ghost btn-sm import-label"><svg class="ico"><use href="#i-upload"/></svg> Yedekten yükle<input type="file" id="importData" accept="application/json,.json" hidden></label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Profil</h3>
+          <label class="field">Adın<input name="profileName" maxlength="24" placeholder="Nasıl hitap edelim?"></label>
+        </section>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancelSettings">Vazgeç</button>
+        <button class="btn btn-primary" id="saveSettings" value="default">Ayarları kaydet <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ fotoğraf tahmini ============ -->
+  <dialog id="photoDialog" class="dialog">
+    <form method="dialog" id="photoForm" novalidate>
+      <header class="dialog-head">
+        <div><span class="kicker">YAPAY ZEKÂ İLE TAHMİN</span><h2>Yemeğini tanıyalım</h2></div>
+        <button class="close-btn" value="cancel" type="button" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="hint">Fotoğraftan yapılan besin tahminleri yaklaşık değerlerdir; porsiyon ve içerik doğruluğu garanti edilmez.</p>
+        <label class="upload-zone" for="foodPhoto">
+          <span class="upload-icon"><svg class="ico"><use href="#i-camera"/></svg></span>
+          <b>Yemek fotoğrafı seç</b>
+          <small>JPG, PNG veya WEBP · en fazla 8 MB</small>
+          <input type="file" id="foodPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+        </label>
+        <div id="photoPreview" class="photo-preview"></div>
+        <div id="photoResult" class="photo-result" aria-live="polite"></div>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="openSettingsForApi">API ayarları</button>
+        <button type="button" class="btn btn-primary" id="analyzePhoto">Fotoğrafı analiz et <svg class="ico"><use href="#i-sparkle"/></svg></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ tarif arama ============ -->
+  <dialog id="recipeDialog" class="dialog">
+    <form method="dialog" id="recipeForm" novalidate>
+      <header class="dialog-head">
+        <div><span class="kicker">KOLAY BAŞLANGIÇ</span><h2>Yemek ve tarif ara</h2></div>
+        <button class="close-btn" value="cancel" type="button" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <p class="hint">Porsiyon değerleri yaklaşık örneklerdir; ürün ve miktara göre değişebilir.</p>
+        <label class="search">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input id="recipeSearch" type="search" placeholder="Örn. yoğurt, yulaf" aria-label="Yemek veya tarif ara">
+        </label>
+        <div id="recipeList" class="recipe-list"></div>
+      </div>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="closeRecipes">Kapat</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastAction" class="toast-action" hidden><svg class="ico"><use href="#i-undo"/></svg> Geri al</button>
+  </div>
+  <script src="ortak/core.js"></script>
+  <script src="pwa-register.js"></script>
+</body>
+</html>
+
+
